@@ -2,7 +2,7 @@
   "client_id": "https://parasquid.github.io/luma-cimd/n8n-client.json",
   "client_name": "Luma n8n draw",
   "redirect_uris": [
-    "https://parasquid.app.n8n.cloud/rest/oauth2-credential/callback"
+    "https://oauth.n8n.cloud/oauth2/callback"
   ],
   "token_endpoint_auth_method": "none",
   "grant_types": [
