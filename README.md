@@ -12,6 +12,14 @@ Each client has its own metadata document. Its public HTTPS URL is the OAuth `cl
 
 Build a two-node workflow that turns a Luma event link into an event ID. You need an n8n Cloud workspace and a Luma account. n8n handles the OAuth callback and stores the credentials. No Python script is required.
 
+### Can I reuse this client ID?
+
+If your n8n Cloud credential shows `https://oauth.n8n.cloud/oauth2/callback` as its **OAuth Redirect URL**, you should be able to use the [published n8n CIMD](https://parasquid.github.io/luma-cimd/n8n-client.json) directly. **You don’t need to host your own copy for that callback.**
+
+The [public client ID](https://www.rfc-editor.org/rfc/rfc6749#section-2.2) identifies the application. Signing in authorizes access to [your own Luma account](https://help.luma.com/p/mcp). Using the same client ID in another workspace doesn’t give it access to your tokens or guest lists. Create a credential in your own workspace and sign in to Luma there.
+
+The sign-in flow has been tested in one n8n Cloud workspace. Reuse across separate workspaces is expected from the shared callback and public client configuration, but hasn’t been tested end to end in a second workspace.
+
 ### 1. Create the credential
 
 Connect **Manual Trigger** to an [HTTP Request](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/) node. In the HTTP Request node, choose **Generic Credential Type** under **Authentication**, select **OAuth2 API**, and create a credential.
@@ -29,7 +37,7 @@ Connect **Manual Trigger** to an [HTTP Request](https://docs.n8n.io/integrations
 
 Check that **OAuth Redirect URL** matches `https://oauth.n8n.cloud/oauth2/callback` exactly. Click **Connect my account**, review the permissions in Luma, approve access, and save the credential.
 
-If Luma shows a **404** during sign-in, compare the redirect URL with `redirect_uris` in the [published n8n metadata](https://parasquid.github.io/luma-cimd/n8n-client.json). A workspace-specific callback or the local Python client ID can cause this error. If your instance shows a different callback, publish your own copy of [the JSON](docs/n8n-client.json) with that exact redirect URI and set `client_id` to the new document’s public HTTPS URL. Use that same URL as the Client ID in n8n.
+If Luma shows a **404** during sign-in, compare the redirect URL with `redirect_uris` in the [published n8n metadata](https://parasquid.github.io/luma-cimd/n8n-client.json). A workspace-specific callback or the local Python client ID can cause this error. If your instance uses a different callback, publish your own copy of [the JSON](docs/n8n-client.json) with that exact redirect URI and set `client_id` to the new document’s public HTTPS URL. Use that same URL as the Client ID in n8n.
 
 ### 2. Look up an event
 
