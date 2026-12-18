@@ -63,6 +63,8 @@ Select **Execute step**. The output field `data` contains either a JSON response
 
 ### 3. Extend it into a lucky draw
 
+See the [full n8n lucky draw workflow](docs/n8n-lucky-draw.md) for a diagram and a walkthrough of all 14 nodes, from the password-protected event form to the winner page. It also covers setup, repeat draws, and what to check if the result page fails to load.
+
 For an event you manage, call `list_guests` with the event ID. Keep the same request settings and replace the body’s `params` object with the following, substituting the ID from the lookup.
 
 ```json
