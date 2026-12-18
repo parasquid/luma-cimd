@@ -89,6 +89,12 @@ While `has_more` is true, pass `next_cursor` as `arguments.cursor` on the next r
 
 Keep guests with a guest or ticket `checked_in_at` timestamp, deduplicate by `user_id`, and exclude previous winners for this event. Pick one remaining guest at random. Save the pair `event_id` and `user_id` in an n8n Data Table before displaying the winner. This lets a guest win again at a different event. Run one draw at a time and keep guest data out of shared execution logs.
 
+### 4. Generate an event feedback report
+
+The [n8n feedback report guide](docs/n8n-feedback-report.md) shows how to turn a Luma event URL into a password-protected report with the average rating, a star-by-star breakdown, and written comments. You can reuse the lucky draw’s credentials or run the report on its own.
+
+[Download the feedback workflow JSON](https://raw.githubusercontent.com/parasquid/luma-cimd/main/workflows/n8n-feedback-report.json)
+
 ## Local Python client
 
 - **MCP server:** `https://mcp.luma.com`
