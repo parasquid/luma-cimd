@@ -8,7 +8,7 @@ Each guest gets one chance per draw, even if they have multiple tickets. A winne
 
 ## Set up the workflow
 
-[Download the workflow JSON](https://raw.githubusercontent.com/parasquid/luma-cimd/main/workflows/n8n-lucky-draw.json) and save it as `n8n-lucky-draw.json`. Open a new workflow in n8n, select **⋯ → Import from File**, and choose the saved file. You can also use **Import from URL** with the raw download link.
+[Download the workflow JSON](https://raw.githubusercontent.com/parasquid/luma-cimd/main/workflows/n8n-lucky-draw.json) and save it as `n8n-lucky-draw.json`. Open a new workflow in n8n, select **⋯ → Import from File**, and choose the saved file.
 
 The [export](../workflows/n8n-lucky-draw.json) contains the 14 nodes, their notes, and the connections. Configure the following resources in your workspace before publishing. The [README](../README.md#connect-n8n-cloud-to-luma) covers the OAuth credential and sample MCP requests.
 
